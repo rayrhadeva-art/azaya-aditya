@@ -110,6 +110,7 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
       scrollbar-width: none;
+      perspective: 1500px;
     }
     .scroll-viewport::-webkit-scrollbar {
       display: none;
@@ -174,7 +175,7 @@
       100% { background-position: 200% center; }
     }
 
-    /* Sections */
+    /* Sections with 3D Book-Opening Page Turn */
     .section {
       position: relative;
       width: 100%;
@@ -186,6 +187,26 @@
       justify-content: center;
       text-align: center;
       overflow: hidden;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition:
+        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.35s ease,
+        box-shadow 1.55s ease;
+    }
+    .section.book-closed {
+      opacity: 0.35;
+      transform: rotateY(-22deg) scale(0.96);
+      box-shadow: -18px 0 36px rgba(74, 59, 50, 0.18);
+    }
+    .section.book-open {
+      opacity: 1;
+      transform: rotateY(0deg) scale(1);
+      box-shadow: inset 10px 0 24px rgba(166, 124, 55, 0.08);
+    }
+    #cover.book-opening {
+      transform: rotateY(-18deg) scale(0.97);
+      opacity: 0.72;
     }
 
     @media (min-width: 520px) {
@@ -247,26 +268,26 @@
       50% { filter: drop-shadow(0 0 18px rgba(223, 189, 105, 0.85)); }
     }
 
-    /* Cinematic Staggered Reveal Animations */
+    /* Gentle Silky Staggered Reveal Animations */
     .reveal {
       opacity: 0;
-      transform: translateY(38px) scale(0.94);
-      filter: blur(6px);
+      transform: translateY(28px) scale(0.96);
+      filter: blur(4px);
       transition:
-        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.9s ease-out;
+        opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.25s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0) scale(1);
       filter: blur(0);
     }
-    .delay-1 { transition-delay: 0.16s; }
-    .delay-2 { transition-delay: 0.34s; }
-    .delay-3 { transition-delay: 0.52s; }
-    .delay-4 { transition-delay: 0.70s; }
-    .delay-5 { transition-delay: 0.88s; }
+    .delay-1 { transition-delay: 0.22s; }
+    .delay-2 { transition-delay: 0.44s; }
+    .delay-3 { transition-delay: 0.66s; }
+    .delay-4 { transition-delay: 0.88s; }
+    .delay-5 { transition-delay: 1.10s; }
 
     /* Ken Burns Slow Zoom on Luxury Artwork */
     .cover-bg-art {
@@ -1253,7 +1274,7 @@
         setTimeout(() => toastEl.classList.remove('show'), 2600);
       }
 
-      // 1. Backsound MP3 Player (Tum Hi Ho Instrumental)
+      // 1. Backsound MP3 Player (Tum Hi Ho Instrumental - Trimmed)
       const bgMusic = document.getElementById('bgMusic');
       let isPlaying = false;
 
@@ -1325,7 +1346,7 @@
           if (nextEl) {
             nextEl.scrollIntoView({ behavior: 'smooth' });
           }
-        }, 6500);
+        }, 9500);
       }
 
       autoSlideBtn.addEventListener('click', () => {
@@ -1346,17 +1367,26 @@
         if (autoSlideActive) stopAutoSlide(true);
       }, { passive: true });
 
+      // Initialize book-page state on inner sections
+      sections.forEach((sec) => {
+        if (sec.id !== 'cover') sec.classList.add('book-closed');
+        else sec.classList.add('book-open');
+      });
+
       openBtn.addEventListener('click', () => {
+        const coverSec = document.getElementById('cover');
+        if (coverSec) coverSec.classList.add('book-opening');
         scrollViewport.classList.remove('locked');
         musicBtn.classList.add('visible');
         autoSlideBtn.classList.add('visible');
         quickNav.classList.add('visible');
         startMusic();
         currentSlideIdx = 1;
-        const ayatSec = document.getElementById('ayat');
-        if (ayatSec) {
-          ayatSec.scrollIntoView({ behavior: 'smooth' });
-        }
+        setTimeout(() => {
+          const ayatSec = document.getElementById('ayat');
+          if (ayatSec) ayatSec.scrollIntoView({ behavior: 'smooth' });
+          if (coverSec) coverSec.classList.remove('book-opening');
+        }, 380);
         startAutoSlide();
       });
 
@@ -1389,6 +1419,8 @@
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
+              entry.target.classList.remove('book-closed');
+              entry.target.classList.add('book-open');
               const id = entry.target.id;
               navBtns.forEach((b) => {
                 b.classList.toggle('active', b.getAttribute('data-target') === id);
@@ -1396,7 +1428,7 @@
             }
           });
         },
-        { root: scrollViewport, threshold: 0.45 }
+        { root: scrollViewport, threshold: 0.28 }
       );
       sections.forEach((sec) => sectionObserver.observe(sec));
 
