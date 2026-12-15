@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Azaya &amp; Aditya — Islamic Royal Wedding Invitation</title>
+
+  <!-- Open Graph / WhatsApp Link Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="The Wedding of Azaya &amp; Aditya | 10 Januari 2027" />
+  <meta property="og:description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda menghadiri Resepsi Pernikahan Azaya Maysahra Halim &amp; Aditya Chandra Narayan di Bikasoga Sport Center, Bandung." />
+  <!-- Ganti content og:image dengan URL gambar cover HTTPS Anda setelah deploy -->
+  <meta property="og:image" content="https://rayrhadeva-art.github.io/azaya-aditya/cover-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Serif Klasik, Royal Display, Script Kaligrafi & Kaligrafi Arab -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #FAF5EE;
+      --pearl: #FDFBF7;
+      --gold-dark: #A67C37;
+      --gold: #C5A059;
+      --gold-light: #DFBD69;
+      --gold-pale: #F3E5C2;
+      --blush: #E8C5C8;
+      --blush-soft: #F5E1E3;
+      --text-brown: #4A3B32;
+      --text-muted: #7A6659;
+      --border-gold: rgba(197, 160, 89, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: radial-gradient(circle at top, #F6EFE6 0%, #EADFD2 55%, #DFCFC0 100%);
+      color: var(--text-brown);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* Desktop Ambient Backdrop Pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(223, 189, 105, 0.35) 0, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(232, 197, 200, 0.4) 0, transparent 45%);
+      z-index: 0;
+    }
+
+    /* 9:16 Mobile-First Container with Luxury Desktop Frame */
+    .invitation-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--ivory);
+      box-shadow:
+        0 25px 70px rgba(74, 59, 50, 0.22),
+        0 0 0 1px rgba(197, 160, 89, 0.35);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 24px 16px;
+        align-items: center;
+      }
+      .invitation-shell {
+        height: min(92dvh, 840px);
+        min-height: 680px;
+        border-radius: 28px;
+        border: 3px solid var(--gold);
+        box-shadow:
+          0 30px 80px rgba(74, 59, 50, 0.28),
+          0 0 0 6px rgba(250, 245, 238, 0.75),
+          0 0 0 8px rgba(197, 160, 89, 0.4),
+          inset 0 0 24px rgba(197, 160, 89, 0.15);
+      }
+    }
+
+    /* Scrollable Viewport Inside Frame */
+    .scroll-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .scroll-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-viewport.locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+    @media (min-width: 520px) {
+      .scroll-viewport.locked {
+        height: 100%;
+      }
+    }
+
+    /* Particle & Petal Canvas Overlay */
+    #ambientCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Typography Helpers */
+    .font-serif-title {
+      font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    }
+    .royal-couple-name {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #8F6520 0%, #DFBD69 32%, #B88B3A 55%, #F5DFA0 76%, #996E24 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(166, 124, 55, 0.24));
+      animation: goldShimmer 5.5s linear infinite;
+    }
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-arabic {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      line-height: 1.9;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #9C7228 0%, #DFBD69 38%, #C5A059 62%, #F6E2A3 80%, #A67C37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Sections */
+    .section {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 56px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .section {
+        min-height: 100%;
+      }
+    }
+
+    /* Ornate Mughal Inner Frame */
+    .inner-arch-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 180px 180px 18px 18px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .inner-arch-border::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(197, 160, 89, 0.25);
+      border-radius: 175px 175px 14px 14px;
+    }
+
+    /* Draped Curtains */
+    .curtain-left, .curtain-right {
+      position: absolute;
+      top: 0;
+      width: 78px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.92;
+    }
+    .curtain-left { left: 0; }
+    .curtain-right { right: 0; transform: scaleX(-1); }
+
+    /* Lantern Sway */
+    .lantern-sway {
+      transform-origin: top center;
+      animation: lanternSway 4.8s ease-in-out infinite;
+    }
+    .lantern-sway-delay {
+      transform-origin: top center;
+      animation: lanternSway 5.6s ease-in-out -2.2s infinite;
+    }
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    /* Chandelier Gentle Glow */
+    .chandelier-glow {
+      animation: chandelierPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes chandelierPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(223, 189, 105, 0.45)); }
+      50% { filter: drop-shadow(0 0 18px rgba(223, 189, 105, 0.85)); }
+    }
+
+    /* Staggered Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.26s; }
+    .delay-3 { transition-delay: 0.40s; }
+    .delay-4 { transition-delay: 0.54s; }
+    .delay-5 { transition-delay: 0.68s; }
+
+    /* Section 1: Cover */
+    #cover {
+      background: #FAF5EE;
+      padding-top: 215px;
+      padding-bottom: 42px;
+      justify-content: space-between;
+    }
+
+    .cover-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .cover-center-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 54%, rgba(253, 251, 247, 0.55) 0%, rgba(250, 245, 238, 0.12) 48%, transparent 72%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .monogram-ring {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 4px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .monogram-ring::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      box-shadow: 0 0 28px rgba(223, 189, 105, 0.32), inset 0 0 22px rgba(223, 189, 105, 0.18);
+      animation: ringGlow 3.6s ease-in-out infinite;
+    }
+    .monogram-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(197, 160, 89, 0.45);
+      animation: spinSlow 45s linear infinite;
+    }
+    @keyframes ringGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.025); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .monogram-letters {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      z-index: 2;
+      filter: drop-shadow(0 4px 10px rgba(166, 124, 55, 0.25));
+    }
+
+    /* Royal Gold Button */
+    .btn-royal {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #B5893C 0%, #DFBD69 50%, #A67C37 100%);
+      color: #FFFDF9;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 10px 24px rgba(166, 124, 55, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      z-index: 10;
+    }
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(166, 124, 55, 0.42);
+    }
+    .btn-royal:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(253, 251, 247, 0.9);
+      color: var(--text-brown);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold-pale);
+      transform: translateY(-1px);
+    }
+
+    /* Section 2: Ayat & Illustration */
+    #ayat {
+      background: linear-gradient(180deg, #FAF5EE 0%, #FBF3F1 50%, #FAF5EE 100%);
+      padding-top: 64px;
+    }
+
+    .illustration-arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 14px auto;
+      padding: 10px;
+      border-radius: 170px 170px 22px 22px;
+      background: linear-gradient(135deg, rgba(223, 189, 105, 0.55), rgba(232, 197, 200, 0.45), rgba(197, 160, 89, 0.55));
+      box-shadow: 0 16px 38px rgba(74, 59, 50, 0.16);
+    }
+    .illustration-arch-inner {
+      overflow: hidden;
+      border-radius: 162px 162px 16px 16px;
+      background: var(--pearl);
+      border: 2px solid rgba(255, 253, 249, 0.9);
+    }
+    .illustration-arch-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .ornamental-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 160, 89, 0.65);
+      background: rgba(253, 251, 247, 0.85);
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.14);
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* Section 3: Family Profile */
+    #keluarga {
+      background: linear-gradient(180deg, #FAF5EE 0%, #FDFBF7 50%, #F8EFE7 100%);
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 80%;
+      max-width: 240px;
+      margin: 14px auto;
+    }
+    .gold-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .couple-card {
+      position: relative;
+      width: 100%;
+      padding: 26px 18px;
+      border-radius: 20px;
+      background: rgba(253, 251, 247, 0.88);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      box-shadow: 0 12px 32px rgba(74, 59, 50, 0.08);
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+
+    /* Section 4: Event Details */
+    #acara {
+      background: linear-gradient(180deg, #F8EFE7 0%, #FAF5EE 50%, #F7ECE6 100%);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 330px;
+      margin: 14px auto 20px;
+      z-index: 5;
+    }
+    .countdown-box {
+      background: rgba(253, 251, 247, 0.92);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 14px;
+      padding: 10px 4px;
+      box-shadow: 0 6px 16px rgba(197, 160, 89, 0.12);
+    }
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+    .countdown-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .event-info-card {
+      width: 100%;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: rgba(253, 251, 247, 0.92);
+      border: 1px solid rgba(197, 160, 89, 0.48);
+      box-shadow: 0 14px 34px rgba(74, 59, 50, 0.09);
+      z-index: 5;
+    }
+
+    .event-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 6px;
+    }
+
+    /* Section 5: Dua & Guestbook */
+    #doa {
+      background: linear-gradient(180deg, #F7ECE6 0%, #FAF5EE 55%, #EFE3D5 100%);
+      padding-bottom: 110px;
+    }
+
+    .guestbook-box {
+      width: 100%;
+      margin-top: 22px;
+      padding: 20px 16px;
+      border-radius: 20px;
+      background: rgba(253, 251, 247, 0.9);
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      text-align: left;
+      z-index: 5;
+    }
+    .guestbook-input, .guestbook-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: #FFFDF9;
+      color: var(--text-brown);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .guestbook-input:focus, .guestbook-textarea:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
+    }
+
+    .wishes-list {
+      max-height: 170px;
+      overflow-y: auto;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .wish-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ivory);
+      border-left: 3px solid var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .guest-invite-box {
+      margin: 6px auto 16px;
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: rgba(253, 251, 247, 0.85);
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      display: inline-block;
+      max-width: 90%;
+    }
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .rsvp-summary {
+      display: flex;
+      justify-content: space-around;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: rgba(243, 229, 194, 0.35);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .wish-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .wish-badge.hadir {
+      background: rgba(197, 160, 89, 0.22);
+      color: var(--gold-dark);
+    }
+    .wish-badge.berhalangan {
+      background: rgba(232, 197, 200, 0.45);
+      color: var(--text-muted);
+    }
+
+    /* Floating Controls (Music & Quick Nav) */
+    .floating-music-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(253, 251, 247, 0.92);
+      color: var(--gold-dark);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74, 59, 50, 0.16);
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .floating-music-btn.visible {
+      display: flex;
+    }
+    .floating-music-btn.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .quick-nav {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.94);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      box-shadow: 0 10px 28px rgba(74, 59, 50, 0.18);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+    }
+    .quick-nav.visible {
+      display: flex;
+    }
+    .nav-pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-pill-btn.active, .nav-pill-btn:hover {
+      background: var(--gold-pale);
+      color: var(--text-brown);
+    }
+
+    /* Calendar Modal */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(74, 59, 50, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 330px;
+      background: var(--pearl);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(74, 59, 50, 0.3);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text-brown);
+      color: var(--pearl);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="invitation-shell">
+    <!-- Particle & Petal Canvas -->
+    <canvas id="ambientCanvas"></canvas>
+
+    <!-- Floating Music Control -->
+    <button id="musicToggleBtn" class="floating-music-btn" type="button" aria-label="Putar atau Jeda Musik Latar" title="Musik Latar">
+      <svg id="musicIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+
+    <!-- Floating Quick Navigation -->
+    <nav id="quickNav" class="quick-nav" aria-label="Navigasi Undangan">
+      <button class="nav-pill-btn active" data-target="cover" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Cover</span>
+      </button>
+      <button class="nav-pill-btn" data-target="ayat" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>Ayat</span>
+      </button>
+      <button class="nav-pill-btn" data-target="keluarga" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Mempelai</span>
+      </button>
+      <button class="nav-pill-btn" data-target="acara" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Acara</span>
+      </button>
+      <button class="nav-pill-btn" data-target="doa" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Doa</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Calendar Modal -->
+    <div id="calendarModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle">
+      <div class="modal-card">
+        <h3 id="calendarModalTitle" class="font-serif-title" style="font-size:1.35rem; color:var(--gold-dark); margin-bottom:6px;">Simpan ke Kalender</h3>
+        <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:16px;">Resepsi Pernikahan Azaya &amp; Aditya<br/>10 Januari 2027 • 10.00 WIB</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a id="googleCalLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Azaya+%26+Aditya&dates=20270110T030000Z/20270110T070000Z&details=Dengan+memohon+rahmat+dan+ridho+Allah+SWT%2C+kami+mengundang+Anda+pada+Resepsi+Pernikahan+Azaya+Maysahra+Halim+%26+Aditya+Chandra+Narayan.&location=Bikasoga+Sport+Center%2C+Jl.+Suryalaya+Indah+No.1-3%2C+Cijagra%2C+Kec.+Lengkong%2C+Kota+Bandung%2C+Jawa+Barat+40265" target="_blank" rel="noopener noreferrer" class="btn-royal" style="width:100%;">
+            Google Calendar
+          </a>
+          <button id="downloadIcsBtn" type="button" class="btn-outline-gold" style="width:100%;">
+            Unduh File (.ics)
+          </button>
+          <button id="closeCalModalBtn" type="button" style="background:none; border:none; color:var(--text-muted); font-family:'Cormorant Garamond',serif; font-size:0.95rem; margin-top:4px; cursor:pointer; text-decoration:underline;">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="scrollViewport" class="scroll-viewport locked">
+
+      <!-- BAGIAN 1: OPENING / COVER UNDANGAN -->
+      <section id="cover" class="section">
+        <img class="cover-bg-art" src="cover-bg.jpg" alt="Gerbang Istana Mughal Emas" />
+        <div class="cover-center-vignette"></div>
+
+        <!-- Cover Center Content (Inside Luminous Arch) -->
+        <div style="z-index:6; margin-top:4px;">
+          <p class="font-script reveal visible" style="font-size:1.7rem; color:var(--gold-dark); margin-bottom:0; text-shadow:0 1px 8px rgba(255,253,249,0.9);">
+            The Wedding of
+          </p>
+          <p class="reveal visible delay-1" style="font-size:0.74rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; color:var(--text-muted);">
+            Islamic Royal Invitation
+          </p>
+        </div>
+
+        <!-- Glowing Gold Monogram A & A with Royal Filigree Halo -->
+        <div class="monogram-ring reveal visible delay-2" style="z-index:6;">
+          <svg style="position:absolute; inset:-14px; width:calc(100% + 28px); height:calc(100% + 28px); opacity:0.62; animation:spinSlow 50s linear infinite; pointer-events:none;" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="94" fill="none" stroke="#C5A059" stroke-width="0.9" stroke-dasharray="3 5"/>
+            <polygon points="100,8 122,36 156,28 152,62 184,78 164,106 182,136 148,148 148,182 114,170 100,194 86,170 52,182 52,148 18,136 36,106 16,78 48,62 44,28 78,36" fill="none" stroke="#DFBD69" stroke-width="0.8"/>
+          </svg>
+          <span class="monogram-letters gold-gradient-text" style="font-size:2.75rem;">A &amp; A</span>
+        </div>
+
+        <div style="z-index:6; margin-bottom:4px; max-width:270px;">
+          <h1 class="royal-couple-name reveal visible delay-2" style="font-size:1.45rem; margin-bottom:3px;">
+            Azaya &amp; Aditya
+          </h1>
+          <p class="reveal visible delay-3" style="font-size:0.84rem; font-weight:700; letter-spacing:0.22em; color:var(--gold-dark); margin-bottom:8px;">
+            10 JANUARY 2027
+          </p>
+          <div class="guest-invite-box reveal visible delay-3" style="margin:4px auto 12px; padding:6px 14px; backdrop-filter:blur(6px);">
+            <p style="font-size:0.72rem; color:var(--text-muted); letter-spacing:0.05em;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p id="guestNameDisplay" class="font-serif-title" style="font-size:0.98rem; font-weight:700; color:var(--text-brown); margin-top:1px;">Tamu Undangan</p>
+          </div>
+          <div>
+            <button id="openInvitationBtn" type="button" class="btn-royal reveal visible delay-4" style="padding:11px 24px; font-size:0.95rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Buka Undangan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 2: AYAT AL-QUR'AN & ILUSTRASI MEMPELAI -->
+      <section id="ayat" class="section">
+        <div class="inner-arch-border"></div>
+
+        <!-- Distant Mosque/Palace Silhouette -->
+        <svg style="position:absolute; top:26px; left:50%; transform:translateX(-50%); width:92%; max-width:360px; opacity:0.14; pointer-events:none; z-index:1;" viewBox="0 0 360 120">
+          <path d="M0,120 L0,90 L30,90 L30,65 Q40,42 50,65 L50,90 L95,90 L95,55 Q125,18 155,55 L155,90 L180,90 L180,38 Q205,5 230,38 L230,90 L270,90 L270,62 Q285,38 300,62 L300,90 L360,90 L360,120 Z" fill="#C5A059"/>
+        </svg>
+
+        <div style="position:relative; z-index:6; width:100%;">
+          <p class="font-arabic gold-gradient-text reveal" style="font-size:1.55rem; font-weight:700; margin-bottom:4px;">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+          <p class="font-arabic gold-gradient-text reveal delay-1" style="font-size:1.85rem; font-weight:700; margin-bottom:10px;">
+            وَخَلَقْنَاكُمْ أَزْوَاجًا
+          </p>
+          <p class="reveal delay-2" style="font-size:0.98rem; font-style:italic; color:var(--text-brown); max-width:310px; margin:0 auto 4px;">
+            “And We created you in pairs” — Quran (78:8)
+          </p>
+          <p class="reveal delay-2" style="font-size:0.86rem; color:var(--text-muted); max-width:300px; margin:0 auto 14px;">
+            “Dan Kami menciptakan kamu berpasang-pasangan” — QS. An-Naba' (78:8)
+          </p>
+
+          <p class="font-script reveal delay-2" style="font-size:1.55rem; color:var(--gold-dark); margin-bottom:10px;">
+            Join us for the union of two souls
+          </p>
+
+          <!-- Kaligrafi di atas lengkungan ilustrasi -->
+          <p class="font-arabic gold-gradient-text reveal delay-3" style="font-size:1.45rem; font-weight:700; margin-bottom:2px;">
+            فِي الدُّنْيَا وَالْآخِرَةِ
+          </p>
+          <p class="reveal delay-3" style="font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
+            In this world and the Hereafter
+          </p>
+
+          <!-- Ilustrasi Romantis Mempelai -->
+          <div class="illustration-arch-wrap reveal delay-3">
+            <div class="illustration-arch-inner">
+              <img src="couple-illustration.jpg" alt="Ilustrasi romantis sepasang pengantin muslim di bawah lengkungan bunga mawar menghadap istana senja keemasan" />
+            </div>
+          </div>
+
+          <p class="reveal delay-4" style="font-size:0.88rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); margin-top:12px;">
+            The Reception of
+          </p>
+          <h2 class="reveal delay-4" style="line-height:1.38; margin:6px auto 16px; max-width:340px;">
+            <span class="royal-couple-name" style="display:inline-block; font-size:1.38rem;">Azaya Maysahra Halim</span><br/>
+            <span class="font-script gold-gradient-text" style="font-size:2rem; line-height:1.15; display:inline-block; margin:2px 0;">&amp;</span><br/>
+            <span class="royal-couple-name" style="display:inline-block; font-size:1.38rem;">Aditya Chandra Narayan</span>
+          </h2>
+
+          <div class="ornamental-badge reveal delay-5">
+            <span>✦</span>
+            <span>Dua for the couple</span>
+            <span>✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 3: PROFIL MEMPELAI & KELUARGA -->
+      <section id="keluarga" class="section">
+        <div class="inner-arch-border"></div>
+
+        <!-- Subtle Silk Curtains -->
+        <svg class="curtain-left" viewBox="0 0 100 600" preserveAspectRatio="none" style="opacity:0.55;">
+          <defs>
+            <linearGradient id="curtainGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E8C5C8" stop-opacity="0.78"/>
+              <stop offset="55%" stop-color="#FAF5EE" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#FAF5EE" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L80,0 Q52,180 70,340 Q46,480 62,600 L0,600 Z" fill="url(#curtainGrad)"/>
+        </svg>
+        <svg class="curtain-right" viewBox="0 0 100 600" preserveAspectRatio="none" style="opacity:0.55;">
+          <path d="M0,0 L80,0 Q52,180 70,340 Q46,480 62,600 L0,600 Z" fill="url(#curtainGrad)"/>
+        </svg>
+
+        <div class="couple-card">
+          <div class="gold-divider reveal">
+            <span class="gold-divider-line"></span>
+            <span style="color:var(--gold); font-size:1rem;">❖</span>
+            <span class="gold-divider-line"></span>
+          </div>
+
+          <p class="reveal delay-1" style="font-size:1rem; line-height:1.65; color:var(--text-brown); margin-bottom:22px;">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan Resepsi Pernikahan putra-putri kami:
+          </p>
+
+          <!-- Mempelai Wanita -->
+          <div class="reveal delay-2" style="margin-bottom:14px;">
+            <h3 class="royal-couple-name" style="font-size:1.35rem;">
+              AZAYA MAYSAHRA HALIM
+            </h3>
+            <p style="font-size:0.96rem; color:var(--text-muted); line-height:1.55; margin-top:4px;">
+              Putri ketiga dari<br/>
+              <strong style="color:var(--text-brown); font-weight:600;">Prof.Dr. H Azulham rakaparna</strong><br/>
+              &amp; <strong style="color:var(--text-brown); font-weight:600;">Ibu H. Zulaikha Hasyim</strong>
+            </p>
+          </div>
+
+          <!-- Simbol & Emas -->
+          <div class="reveal delay-3" style="margin:10px 0;">
+            <span class="font-script gold-gradient-text" style="font-size:2.8rem; line-height:1;">&amp;</span>
+          </div>
+
+          <!-- Mempelai Pria -->
+          <div class="reveal delay-4" style="margin-top:8px;">
+            <h3 class="royal-couple-name" style="font-size:1.35rem;">
+              ADITYA CHANDRA NARAYAN
+            </h3>
+            <p style="font-size:0.96rem; color:var(--text-muted); line-height:1.55; margin-top:4px;">
+              Putra pertama dari<br/>
+              <strong style="color:var(--text-brown); font-weight:600;">Ir.H Ja'far ahmad sahli</strong><br/>
+              &amp; <strong style="color:var(--text-brown); font-weight:600;">Ibu Hj. Halimah</strong>
+            </p>
+          </div>
+
+          <div class="gold-divider reveal delay-5" style="margin-top:22px;">
+            <span class="gold-divider-line"></span>
+            <span style="color:var(--gold); font-size:1rem;">❖</span>
+            <span class="gold-divider-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 4: WAKTU & LOKASI ACARA (RECEPTION) -->
+      <section id="acara" class="section">
+        <div class="inner-arch-border"></div>
+
+        <div style="position:relative; z-index:6; width:100%;">
+          <p class="font-arabic gold-gradient-text reveal" style="font-size:2.05rem; font-weight:700; margin-bottom:2px;">
+            إِنْ شَاءَ اللَّهُ
+          </p>
+          <p class="reveal delay-1" style="font-size:0.86rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
+            In Shaa Allah — Reception
+          </p>
+
+          <!-- Countdown -->
+          <div id="countdownGrid" class="countdown-grid reveal delay-1">
+            <div class="countdown-box">
+              <div id="cdDays" class="countdown-num">00</div>
+              <div class="countdown-label">Hari</div>
+            </div>
+            <div class="countdown-box">
+              <div id="cdHours" class="countdown-num">00</div>
+              <div class="countdown-label">Jam</div>
+            </div>
+            <div class="countdown-box">
+              <div id="cdMins" class="countdown-num">00</div>
+              <div class="countdown-label">Menit</div>
+            </div>
+            <div class="countdown-box">
+              <div id="cdSecs" class="countdown-num">00</div>
+              <div class="countdown-label">Detik</div>
+            </div>
+          </div>
+
+          <!-- Kartu Akad Nikah -->
+          <div class="event-info-card reveal delay-2" style="margin-bottom:14px; padding:18px;">
+            <p style="font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-dark); font-weight:700; margin-bottom:6px;">
+              Akad Nikah
+            </p>
+            <p class="font-serif-title" style="font-size:1.15rem; font-weight:700; color:var(--text-brown);">
+              10 Januari 2027
+            </p>
+            <p style="font-size:0.98rem; font-weight:600; color:var(--gold-dark); margin-top:2px;">
+              JAM 08.00 – 09.30 WIB
+            </p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">
+              Bikasoga Sport Center, Kota Bandung
+            </p>
+          </div>
+
+          <!-- Kartu Resepsi -->
+          <div class="event-info-card reveal delay-2">
+            <p style="font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-dark); font-weight:700; margin-bottom:2px;">
+              Resepsi Pernikahan
+            </p>
+            <!-- 1. Kalender -->
+            <div class="event-row">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <p class="font-serif-title" style="font-size:1.25rem; font-weight:700; color:var(--text-brown);">
+                10 Januari 2027
+              </p>
+            </div>
+
+            <div class="gold-divider" style="margin:4px auto;">
+              <span class="gold-divider-line"></span>
+              <span style="color:var(--gold); font-size:0.8rem;">✦</span>
+              <span class="gold-divider-line"></span>
+            </div>
+
+            <!-- 2. Jam -->
+            <div class="event-row">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <p class="font-serif-title" style="font-size:1.12rem; font-weight:700; color:var(--text-brown);">
+                JAM 10.00 WIB - End (Reception)
+              </p>
+            </div>
+
+            <div class="gold-divider" style="margin:4px auto;">
+              <span class="gold-divider-line"></span>
+              <span style="color:var(--gold); font-size:0.8rem;">✦</span>
+              <span class="gold-divider-line"></span>
+            </div>
+
+            <!-- 3. Lokasi -->
+            <div class="event-row">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <p class="font-serif-title" style="font-size:1.15rem; font-weight:700; letter-spacing:0.04em; color:var(--gold-dark);">
+                BIKASOGA SPORT CENTER
+              </p>
+              <p style="font-size:0.93rem; line-height:1.5; color:var(--text-muted); max-width:280px;">
+                Jl. Suryalaya Indah No.1-3, Cijagra, Kec. Lengkong, Kota Bandung, Jawa Barat 40265
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bikasoga+Sport+Center+Bandung&query_place_id=ChIJMd_N7mHoaC4RlHSvXEfeL_g" target="_blank" rel="noopener noreferrer" class="btn-royal" style="width:100%;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Buka Google Maps
+              </a>
+              <button id="openCalModalBtn" type="button" class="btn-outline-gold" style="width:100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Simpan ke Kalender
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 5: DOA PENUTUP & FOOTER CREATOR -->
+      <section id="doa" class="section">
+        <div class="inner-arch-border"></div>
+
+        <div style="position:relative; z-index:6; width:100%;">
+          <p class="font-arabic gold-gradient-text reveal" style="font-size:1.68rem; font-weight:700; margin-bottom:10px; padding:0 6px;">
+            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="reveal delay-1" style="font-size:0.96rem; font-style:italic; line-height:1.6; color:var(--text-brown); max-width:320px; margin:0 auto 4px;">
+            “Semoga Allah memberkahi kalian berdua, melimpahkan berkah atas kalian, dan menghimpun kalian berdua dalam kebaikan.”
+          </p>
+          <p class="reveal delay-1" style="font-size:0.84rem; color:var(--text-muted); max-width:300px; margin:0 auto;">
+            (HR. Abu Dawud, Tirmidzi &amp; Ibnu Majah)
+          </p>
+
+          <!-- Guestbook / Doa Tamu -->
+          <div class="guestbook-box reveal delay-2">
+            <h3 class="font-serif-title" style="font-size:1.12rem; font-weight:700; color:var(--gold-dark); text-align:center; margin-bottom:10px;">
+              RSVP &amp; Kirim Doa
+            </h3>
+            <div class="rsvp-summary">
+              <div><strong id="rsvpHadirCount" style="color:var(--gold-dark); font-size:1rem;">0</strong><br/>Hadir</div>
+              <div><strong id="rsvpGuestTotal" style="color:var(--gold-dark); font-size:1rem;">0</strong><br/>Total Tamu</div>
+              <div><strong id="rsvpAbsentCount" style="color:var(--text-muted); font-size:1rem;">0</strong><br/>Berhalangan</div>
+            </div>
+            <form id="wishForm">
+              <input id="wishName" class="guestbook-input" type="text" placeholder="Nama Anda" required maxlength="60" />
+              <div class="rsvp-grid">
+                <select id="wishStatus" class="guestbook-input" style="margin-bottom:0;" aria-label="Status Kehadiran">
+                  <option value="Hadir">Hadir</option>
+                  <option value="Berhalangan">Berhalangan</option>
+                </select>
+                <select id="wishGuests" class="guestbook-input" style="margin-bottom:0;" aria-label="Jumlah Tamu">
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                </select>
+              </div>
+              <textarea id="wishMessage" class="guestbook-textarea" rows="2" placeholder="Tuliskan doa terbaik untuk Azaya &amp; Aditya..." required maxlength="240"></textarea>
+              <button type="submit" class="btn-royal" style="width:100%; padding:10px 20px; font-size:0.95rem;">
+                Kirim Konfirmasi &amp; Doa
+              </button>
+            </form>
+            <div id="wishesList" class="wishes-list"></div>
+          </div>
+
+          <!-- Footer Creator -->
+          <footer class="reveal delay-3" style="margin-top:26px; padding-top:16px; border-top:1px solid rgba(197, 160, 89, 0.35);">
+            <p class="font-serif-title gold-gradient-text" style="font-size:1.5rem; font-weight:700; letter-spacing:0.1em;">
+              A &amp; A
+            </p>
+            <p style="font-size:0.88rem; color:var(--text-brown); margin-top:2px;">
+              Wassalamu’alaikum Warahmatullahi Wabarakatuh
+            </p>
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(197, 160, 89, 0.35);">
+              <p style="font-size:0.82rem; color:var(--text-muted); letter-spacing:0.05em;">
+                Digital Invitation Designer by
+              </p>
+              <p class="font-serif-title" style="font-size:1rem; font-weight:700; color:var(--gold-dark); margin:2px 0 4px;">
+                ~RayRhaDeva Art~
+              </p>
+              <p style="font-size:0.82rem; color:var(--text-brown); line-height:1.6;">
+                <a href="https://wa.me/6289530104144" target="_blank" rel="noopener noreferrer" style="color:var(--text-brown); text-decoration:none; border-bottom:1px dotted var(--gold);">0895-3010-4144</a>
+                &nbsp;•&nbsp;
+                <a href="https://wa.me/6288226165425" target="_blank" rel="noopener noreferrer" style="color:var(--text-brown); text-decoration:none; border-bottom:1px dotted var(--gold);">0882-2616-5425</a>
+              </p>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const scrollViewport = document.getElementById('scrollViewport');
+      const openBtn = document.getElementById('openInvitationBtn');
+      const musicBtn = document.getElementById('musicToggleBtn');
+      const quickNav = document.getElementById('quickNav');
+      const navBtns = document.querySelectorAll('.nav-pill-btn');
+      const sections = document.querySelectorAll('.section');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // 1. Cinematic Echoing Islamic Wedding Symphony (Web Audio API + Hall Reverb)
+      let audioCtx = null;
+      let masterGain = null;
+      let reverbNode = null;
+      let delayNode = null;
+      let isPlaying = false;
+      let musicTimer = null;
+      let stepIdx = 0;
+
+      // Trending emotional D-minor / Nahawand progression (Dm9 -> Bbmaj7 -> Gm7 -> A7sus4)
+      const chords = [
+        [146.83, 220.00, 261.63, 329.63], // Dm9
+        [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+        [98.00, 174.61, 233.08, 293.66],  // Gm7
+        [110.00, 164.81, 220.00, 277.18]  // A7
+      ];
+      const leadNotes = [
+        440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00,
+        349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 349.23,
+        392.00, 466.16, 587.33, 698.46, 587.33, 466.16, 440.00, 392.00,
+        440.00, 554.37, 659.25, 880.00, 659.25, 554.37, 440.00, 329.63
+      ];
+
+      function createHallImpulse(ctx, duration, decay) {
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * duration);
+        const impulse = ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+          }
+        }
+        return impulse;
+      }
+
+      function setupAudioGraph() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = createHallImpulse(audioCtx, 3.2, 2.4);
+        const reverbWet = audioCtx.createGain();
+        reverbWet.gain.setValueAtTime(0.58, audioCtx.currentTime);
+        reverbNode.connect(reverbWet);
+        reverbWet.connect(masterGain);
+
+        delayNode = audioCtx.createDelay(1.0);
+        delayNode.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
+        const delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.setValueAtTime(0.32, audioCtx.currentTime);
+        const delayWet = audioCtx.createGain();
+        delayWet.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        delayNode.connect(delayFeedback);
+        delayFeedback.connect(delayNode);
+        delayNode.connect(delayWet);
+        delayWet.connect(reverbNode);
+      }
+
+      function playPadChord(freqs) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        freqs.forEach((f) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(620, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.018, now + 0.8);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(reverbNode);
+
+          osc.start(now);
+          osc.stop(now + 4.5);
+        });
+      }
+
+      function playBellPianoNote(freq) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1900, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+        osc.connect(filter);
+        overtone.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        gain.connect(reverbNode);
+        gain.connect(delayNode);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.2);
+        overtone.stop(now + 2.2);
+      }
+
+      function tickMusic() {
+        if (!isPlaying) return;
+        if (stepIdx % 8 === 0) {
+          const chordIdx = Math.floor(stepIdx / 8) % chords.length;
+          playPadChord(chords[chordIdx]);
+        }
+        playBellPianoNote(leadNotes[stepIdx % leadNotes.length]);
+        stepIdx++;
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) setupAudioGraph();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (musicTimer) clearInterval(musicTimer);
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+          tickMusic();
+          musicTimer = setInterval(tickMusic, 540);
+        } catch (e) {}
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pauseMusic();
+          showToast('Musik latar dijeda');
+        } else {
+          startMusic();
+          showToast('Musik latar diputar');
+        }
+      });
+
+      // 2. Open Invitation Action
+      openBtn.addEventListener('click', () => {
+        scrollViewport.classList.remove('locked');
+        musicBtn.classList.add('visible');
+        quickNav.classList.add('visible');
+        startMusic();
+        const ayatSec = document.getElementById('ayat');
+        if (ayatSec) {
+          ayatSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // 3. Quick Navigation
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          const el = document.getElementById(targetId);
+          if (el) {
+            scrollViewport.classList.remove('locked');
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // 4. Staggered Scroll Reveal & Active Nav Highlight
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { root: scrollViewport, threshold: 0.14 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navBtns.forEach((b) => {
+                b.classList.toggle('active', b.getAttribute('data-target') === id);
+              });
+            }
+          });
+        },
+        { root: scrollViewport, threshold: 0.45 }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      // 5. Live Countdown to 10 January 2027 10:00 WIB (UTC+7)
+      const targetTime = new Date('2027-01-10T10:00:00+07:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 6. Save to Calendar Modal & .ics Download
+      const calModal = document.getElementById('calendarModal');
+      document.getElementById('openCalModalBtn').addEventListener('click', () => {
+        calModal.classList.add('open');
+      });
+      document.getElementById('closeCalModalBtn').addEventListener('click', () => {
+        calModal.classList.remove('open');
+      });
+      calModal.addEventListener('click', (e) => {
+        if (e.target === calModal) calModal.classList.remove('open');
+      });
+
+      document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//AzayaAdityaWedding//ID',
+          'BEGIN:VEVENT',
+          'UID:azaya-aditya-20270110@wedding',
+          'DTSTAMP:20261216T000000Z',
+          'DTSTART:20270110T030000Z',
+          'DTEND:20270110T070000Z',
+          'SUMMARY:Resepsi Pernikahan Azaya & Aditya',
+          'DESCRIPTION:Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda pada Resepsi Pernikahan Azaya Maysahra Halim & Aditya Chandra Narayan.',
+          'LOCATION:Bikasoga Sport Center, Jl. Suryalaya Indah No.1-3, Cijagra, Kec. Lengkong, Kota Bandung, Jawa Barat 40265',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Resepsi-Azaya-Aditya-10Jan2027.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        calModal.classList.remove('open');
+        showToast('File kalender (.ics) diunduh');
+      });
+
+      // 0. Personalisasi Nama Tamu dari URL (?to=Nama+Tamu)
+      const urlParams = new URLSearchParams(window.location.search);
+      const guestParam = urlParams.get('to') || urlParams.get('kepada');
+      const guestNameDisplay = document.getElementById('guestNameDisplay');
+      const wishNameInput = document.getElementById('wishName');
+      if (guestParam && guestParam.trim()) {
+        const cleanGuest = guestParam.trim();
+        guestNameDisplay.textContent = cleanGuest;
+        if (wishNameInput && !wishNameInput.value) {
+          wishNameInput.value = cleanGuest;
+        }
+      }
+
+      // 7. RSVP & Guestbook Wishes (with try/catch localStorage)
+      const STORAGE_KEY = 'azaya_aditya_wishes_v2';
+      const defaultWishes = [
+        { name: 'Keluarga Besar Bandung', status: 'Hadir', guests: 4, message: 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.' },
+        { name: 'Sahabat Kampus', status: 'Hadir', guests: 2, message: 'Selamat menempuh hidup baru Azaya & Aditya! Bahagia selalu hingga ke surga-Nya.' }
+      ];
+
+      function loadWishes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return defaultWishes;
+      }
+
+      function saveWishes(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let wishes = loadWishes();
+      const wishesListEl = document.getElementById('wishesList');
+      const statusSelect = document.getElementById('wishStatus');
+      const guestsSelect = document.getElementById('wishGuests');
+      const rsvpHadirEl = document.getElementById('rsvpHadirCount');
+      const rsvpGuestTotalEl = document.getElementById('rsvpGuestTotal');
+      const rsvpAbsentEl = document.getElementById('rsvpAbsentCount');
+
+      statusSelect.addEventListener('change', () => {
+        guestsSelect.disabled = statusSelect.value === 'Berhalangan';
+        guestsSelect.style.opacity = statusSelect.value === 'Berhalangan' ? '0.5' : '1';
+      });
+
+      function renderWishes() {
+        wishesListEl.innerHTML = '';
+        let hadirCount = 0;
+        let guestTotal = 0;
+        let absentCount = 0;
+
+        wishes.forEach((w) => {
+          const status = w.status || 'Hadir';
+          const guests = Number(w.guests) || 1;
+          if (status === 'Hadir') {
+            hadirCount++;
+            guestTotal += guests;
+          } else {
+            absentCount++;
+          }
+
+          const item = document.createElement('div');
+          item.className = 'wish-item';
+          const header = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.style.color = 'var(--gold-dark)';
+          strong.textContent = w.name;
+          const badge = document.createElement('span');
+          badge.className = 'wish-badge ' + (status === 'Hadir' ? 'hadir' : 'berhalangan');
+          badge.textContent = status === 'Hadir' ? ('Hadir • ' + guests + ' org') : 'Berhalangan';
+          header.appendChild(strong);
+          header.appendChild(badge);
+
+          const p = document.createElement('p');
+          p.style.marginTop = '4px';
+          p.style.color = 'var(--text-brown)';
+          p.textContent = w.message;
+
+          item.appendChild(header);
+          item.appendChild(p);
+          wishesListEl.appendChild(item);
+        });
+
+        rsvpHadirEl.textContent = String(hadirCount);
+        rsvpGuestTotalEl.textContent = String(guestTotal);
+        rsvpAbsentEl.textContent = String(absentCount);
+      }
+      renderWishes();
+
+      document.getElementById('wishForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('wishName');
+        const msgInput = document.getElementById('wishMessage');
+        const name = nameInput.value.trim();
+        const message = msgInput.value.trim();
+        const status = statusSelect.value;
+        const guests = status === 'Hadir' ? Number(guestsSelect.value) : 0;
+        if (!name || !message) return;
+
+        wishes.unshift({ name, status, guests, message });
+        saveWishes(wishes);
+        renderWishes();
+        nameInput.value = '';
+        msgInput.value = '';
+        showToast('Terima kasih atas konfirmasi & doanya');
+      });
+
+      // 8. Canvas Animation: Golden Bokeh Sparkles & Falling Rose Petals
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0;
+      let ch = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        cw = canvas.width = rect.width;
+        ch = canvas.height = rect.height;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const sparkles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * 430,
+        y: Math.random() * 840,
+        r: Math.random() * 2.2 + 0.8,
+        vy: -(Math.random() * 0.25 + 0.08),
+        alpha: Math.random() * 0.65 + 0.2,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const petals = Array.from({ length: 14 }, () => ({
+        x: Math.random() * 430,
+        y: Math.random() * 840,
+        size: Math.random() * 6 + 5,
+        vy: Math.random() * 0.55 + 0.35,
+        vx: (Math.random() - 0.5) * 0.4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.025,
+        color: Math.random() > 0.4 ? 'rgba(232, 197, 200, 0.72)' : 'rgba(245, 225, 227, 0.8)'
+      }));
+
+      function animateAmbient() {
+        ctx.clearRect(0, 0, cw, ch);
+
+        sparkles.forEach((s) => {
+          s.y += s.vy;
+          s.phase += 0.03;
+          if (s.y < -10) {
+            s.y = ch + 10;
+            s.x = Math.random() * cw;
+          }
+          const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(223, 189, 105, ' + a.toFixed(2) + ')';
+          ctx.fill();
+        });
+
+        petals.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.02) * 0.25;
+          p.rot += p.vRot;
+          if (p.y > ch + 14) {
+            p.y = -14;
+            p.x = Math.random() * cw;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animateAmbient);
+      }
+      animateAmbient();
+    })();
+  </script>
+</body>
+</html>
