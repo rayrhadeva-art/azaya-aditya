@@ -733,6 +733,7 @@
   </style>
 </head>
 <body>
+  <audio id="bgMusic" src="backsound.mp3" loop preload="auto"></audio>
   <div class="invitation-shell">
     <!-- Particle & Petal Canvas -->
     <canvas id="ambientCanvas"></canvas>
@@ -1174,160 +1175,31 @@
         setTimeout(() => toastEl.classList.remove('show'), 2600);
       }
 
-      // 1. Cinematic Echoing Islamic Wedding Symphony (Web Audio API + Hall Reverb)
-      let audioCtx = null;
-      let masterGain = null;
-      let reverbNode = null;
-      let delayNode = null;
+      // 1. Backsound MP3 Player (Tum Hi Ho Instrumental)
+      const bgMusic = document.getElementById('bgMusic');
       let isPlaying = false;
-      let musicTimer = null;
-      let stepIdx = 0;
-
-      // Trending emotional D-minor / Nahawand progression (Dm9 -> Bbmaj7 -> Gm7 -> A7sus4)
-      const chords = [
-        [146.83, 220.00, 261.63, 329.63], // Dm9
-        [116.54, 174.61, 220.00, 293.66], // Bbmaj7
-        [98.00, 174.61, 233.08, 293.66],  // Gm7
-        [110.00, 164.81, 220.00, 277.18]  // A7
-      ];
-      const leadNotes = [
-        440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00,
-        349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 349.23,
-        392.00, 466.16, 587.33, 698.46, 587.33, 466.16, 440.00, 392.00,
-        440.00, 554.37, 659.25, 880.00, 659.25, 554.37, 440.00, 329.63
-      ];
-
-      function createHallImpulse(ctx, duration, decay) {
-        const rate = ctx.sampleRate;
-        const length = Math.floor(rate * duration);
-        const impulse = ctx.createBuffer(2, length, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
-          for (let i = 0; i < length; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-          }
-        }
-        return impulse;
-      }
-
-      function setupAudioGraph() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
-        masterGain.connect(audioCtx.destination);
-
-        reverbNode = audioCtx.createConvolver();
-        reverbNode.buffer = createHallImpulse(audioCtx, 3.2, 2.4);
-        const reverbWet = audioCtx.createGain();
-        reverbWet.gain.setValueAtTime(0.58, audioCtx.currentTime);
-        reverbNode.connect(reverbWet);
-        reverbWet.connect(masterGain);
-
-        delayNode = audioCtx.createDelay(1.0);
-        delayNode.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
-        const delayFeedback = audioCtx.createGain();
-        delayFeedback.gain.setValueAtTime(0.32, audioCtx.currentTime);
-        const delayWet = audioCtx.createGain();
-        delayWet.gain.setValueAtTime(0.28, audioCtx.currentTime);
-        delayNode.connect(delayFeedback);
-        delayFeedback.connect(delayNode);
-        delayNode.connect(delayWet);
-        delayWet.connect(reverbNode);
-      }
-
-      function playPadChord(freqs) {
-        if (!audioCtx || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime;
-        freqs.forEach((f) => {
-          const osc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(f, now);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(620, now);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.018, now + 0.8);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(reverbNode);
-
-          osc.start(now);
-          osc.stop(now + 4.5);
-        });
-      }
-
-      function playBellPianoNote(freq) {
-        if (!audioCtx || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime;
-
-        const osc = audioCtx.createOscillator();
-        const overtone = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-
-        overtone.type = 'sine';
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1900, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
-        osc.connect(filter);
-        overtone.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-        gain.connect(reverbNode);
-        gain.connect(delayNode);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + 2.2);
-        overtone.stop(now + 2.2);
-      }
-
-      function tickMusic() {
-        if (!isPlaying) return;
-        if (stepIdx % 8 === 0) {
-          const chordIdx = Math.floor(stepIdx / 8) % chords.length;
-          playPadChord(chords[chordIdx]);
-        }
-        playBellPianoNote(leadNotes[stepIdx % leadNotes.length]);
-        stepIdx++;
-      }
 
       function startMusic() {
         try {
-          if (!audioCtx) setupAudioGraph();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          if (musicTimer) clearInterval(musicTimer);
-          isPlaying = true;
-          musicBtn.classList.add('playing');
-          tickMusic();
-          musicTimer = setInterval(tickMusic, 540);
+          if (!bgMusic) return;
+          bgMusic.volume = 0.7;
+          const p = bgMusic.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              isPlaying = true;
+              musicBtn.classList.add('playing');
+            }).catch(() => {});
+          } else {
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+          }
         } catch (e) {}
       }
 
       function pauseMusic() {
         isPlaying = false;
         musicBtn.classList.remove('playing');
-        if (musicTimer) {
-          clearInterval(musicTimer);
-          musicTimer = null;
-        }
+        if (bgMusic) bgMusic.pause();
       }
 
       musicBtn.addEventListener('click', () => {
