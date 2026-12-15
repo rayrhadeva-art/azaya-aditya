@@ -326,6 +326,86 @@
       100% { left: 160%; }
     }
 
+    /* Top Golden Story Progress Bar for Auto-Slide */
+    .story-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: rgba(197, 160, 89, 0.18);
+      z-index: 50;
+      display: none;
+    }
+    .story-progress-track.visible {
+      display: block;
+    }
+    .story-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #C5A059, #F6E2A3, #DFBD69);
+      box-shadow: 0 0 8px rgba(223, 189, 105, 0.8);
+    }
+
+    /* Continuous Living Animations for Inner Sections */
+    .inner-arch-border {
+      animation: archGlowPulse 4.5s ease-in-out infinite;
+    }
+    @keyframes archGlowPulse {
+      0%, 100% { box-shadow: inset 0 0 14px rgba(197, 160, 89, 0.08); border-color: rgba(197, 160, 89, 0.35); }
+      50% { box-shadow: inset 0 0 28px rgba(223, 189, 105, 0.24); border-color: rgba(223, 189, 105, 0.72); }
+    }
+
+    .corner-floral-sway {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.78;
+      animation: floralFloat 6.5s ease-in-out infinite;
+    }
+    .corner-floral-sway.tl { top: 14px; left: 14px; }
+    .corner-floral-sway.tr { top: 14px; right: 14px; transform: scaleX(-1); animation-delay: -3.2s; }
+    .corner-floral-sway.bl { bottom: 14px; left: 14px; transform: scaleY(-1); animation-delay: -1.6s; }
+    .corner-floral-sway.br { bottom: 14px; right: 14px; transform: scale(-1, -1); animation-delay: -4.8s; }
+    @keyframes floralFloat {
+      0%, 100% { transform: translateY(0) scale(var(--sx, 1), var(--sy, 1)); }
+      50% { transform: translateY(4px) scale(var(--sx, 1), var(--sy, 1)); }
+    }
+    .corner-floral-sway.tl { --sx: 1; --sy: 1; }
+    .corner-floral-sway.tr { --sx: -1; --sy: 1; }
+    .corner-floral-sway.bl { --sx: 1; --sy: -1; }
+    .corner-floral-sway.br { --sx: -1; --sy: -1; }
+
+    .float-icon {
+      animation: gentleIconFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes gentleIconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .couple-card, .event-info-card {
+      overflow: hidden;
+    }
+    .couple-card::before, .event-info-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 253, 249, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: cardLightSweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes cardLightSweep {
+      0%, 60% { left: -130%; }
+      100% { left: 160%; }
+    }
+
     /* Floating Auto-Slide Toggle Button */
     .floating-autoslide-btn {
       position: absolute;
@@ -828,6 +908,11 @@
 <body>
   <audio id="bgMusic" src="backsound.mp3" loop preload="auto"></audio>
   <div class="invitation-shell">
+    <!-- Top Story Progress Bar -->
+    <div id="storyProgressTrack" class="story-progress-track">
+      <div id="storyProgressFill" class="story-progress-fill"></div>
+    </div>
+
     <!-- Particle & Petal Canvas -->
     <canvas id="ambientCanvas"></canvas>
 
@@ -942,6 +1027,8 @@
       <!-- BAGIAN 2: AYAT AL-QUR'AN & ILUSTRASI MEMPELAI -->
       <section id="ayat" class="section">
         <div class="inner-arch-border"></div>
+        <svg class="corner-floral-sway tl" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
+        <svg class="corner-floral-sway tr" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
 
         <!-- Distant Mosque/Palace Silhouette -->
         <svg style="position:absolute; top:26px; left:50%; transform:translateX(-50%); width:92%; max-width:360px; opacity:0.14; pointer-events:none; z-index:1;" viewBox="0 0 360 120">
@@ -1001,6 +1088,8 @@
       <!-- BAGIAN 3: PROFIL MEMPELAI & KELUARGA -->
       <section id="keluarga" class="section">
         <div class="inner-arch-border"></div>
+        <svg class="corner-floral-sway tl" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
+        <svg class="corner-floral-sway tr" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
 
         <!-- Subtle Silk Curtains -->
         <svg class="curtain-left" viewBox="0 0 100 600" preserveAspectRatio="none" style="opacity:0.55;">
@@ -1068,6 +1157,8 @@
       <!-- BAGIAN 4: WAKTU & LOKASI ACARA (RECEPTION) -->
       <section id="acara" class="section">
         <div class="inner-arch-border"></div>
+        <svg class="corner-floral-sway tl" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
+        <svg class="corner-floral-sway tr" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
 
         <div style="position:relative; z-index:6; width:100%;">
           <p class="font-arabic gold-gradient-text reveal" style="font-size:2.05rem; font-weight:700; margin-bottom:2px;">
@@ -1120,7 +1211,7 @@
             </p>
             <!-- 1. Kalender -->
             <div class="event-row">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="float-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
                 <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -1139,7 +1230,7 @@
 
             <!-- 2. Jam -->
             <div class="event-row">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="float-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
@@ -1156,7 +1247,7 @@
 
             <!-- 3. Lokasi -->
             <div class="event-row">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="float-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
@@ -1186,6 +1277,8 @@
       <!-- BAGIAN 5: DOA PENUTUP & FOOTER CREATOR -->
       <section id="doa" class="section">
         <div class="inner-arch-border"></div>
+        <svg class="corner-floral-sway tl" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
+        <svg class="corner-floral-sway tr" viewBox="0 0 100 100"><path d="M8,68 Q22,30 62,14" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.65"/><circle cx="24" cy="26" r="11" fill="#E8C5C8" opacity="0.82"/><circle cx="24" cy="26" r="5.5" fill="#D4959C" opacity="0.7"/><circle cx="44" cy="18" r="8" fill="#FDFBF7" stroke="#E8C5C8" stroke-width="1"/><circle cx="18" cy="45" r="7.5" fill="#F5E1E3"/><circle cx="38" cy="36" r="2.8" fill="#DFBD69"/></svg>
 
         <div style="position:relative; z-index:6; width:100%;">
           <p class="font-arabic gold-gradient-text reveal" style="font-size:1.68rem; font-weight:700; margin-bottom:10px; padding:0 6px;">
@@ -1319,11 +1412,29 @@
       let autoSlideTimer = null;
       let currentSlideIdx = 1;
 
+      const storyTrack = document.getElementById('storyProgressTrack');
+      const storyFill = document.getElementById('storyProgressFill');
+      const SLIDE_DURATION = 7500;
+
+      function resetStoryProgress() {
+        if (!storyFill) return;
+        storyFill.style.transition = 'none';
+        storyFill.style.width = '0%';
+        void storyFill.offsetWidth;
+        storyFill.style.transition = 'width ' + SLIDE_DURATION + 'ms linear';
+        storyFill.style.width = '100%';
+      }
+
       function stopAutoSlide(silent) {
         autoSlideActive = false;
         if (autoSlideTimer) {
           clearInterval(autoSlideTimer);
           autoSlideTimer = null;
+        }
+        if (storyTrack) storyTrack.classList.remove('visible');
+        if (storyFill) {
+          storyFill.style.transition = 'none';
+          storyFill.style.width = '0%';
         }
         autoSlideBtn.classList.remove('active');
         autoSlideLabel.textContent = 'Auto';
@@ -1335,6 +1446,8 @@
         autoSlideActive = true;
         autoSlideBtn.classList.add('active');
         autoSlideLabel.textContent = 'Jeda';
+        if (storyTrack) storyTrack.classList.add('visible');
+        resetStoryProgress();
         autoSlideTimer = setInterval(() => {
           if (!autoSlideActive) return;
           currentSlideIdx++;
@@ -1346,7 +1459,8 @@
           if (nextEl) {
             nextEl.scrollIntoView({ behavior: 'smooth' });
           }
-        }, 9500);
+          resetStoryProgress();
+        }, SLIDE_DURATION);
       }
 
       autoSlideBtn.addEventListener('click', () => {
