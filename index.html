@@ -247,21 +247,93 @@
       50% { filter: drop-shadow(0 0 18px rgba(223, 189, 105, 0.85)); }
     }
 
-    /* Staggered Reveal Animations */
+    /* Cinematic Staggered Reveal Animations */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(38px) scale(0.94);
+      filter: blur(6px);
+      transition:
+        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s ease-out;
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
-    .delay-1 { transition-delay: 0.12s; }
-    .delay-2 { transition-delay: 0.26s; }
-    .delay-3 { transition-delay: 0.40s; }
-    .delay-4 { transition-delay: 0.54s; }
-    .delay-5 { transition-delay: 0.68s; }
+    .delay-1 { transition-delay: 0.16s; }
+    .delay-2 { transition-delay: 0.34s; }
+    .delay-3 { transition-delay: 0.52s; }
+    .delay-4 { transition-delay: 0.70s; }
+    .delay-5 { transition-delay: 0.88s; }
+
+    /* Ken Burns Slow Zoom on Luxury Artwork */
+    .cover-bg-art {
+      animation: kenBurnsCover 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurnsCover {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .illustration-arch-inner img {
+      animation: kenBurnsCouple 16s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurnsCouple {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+
+    /* Royal Light Sweep on Buttons & Cards */
+    .btn-royal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: btnSheen 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-royal {
+      overflow: hidden;
+    }
+    @keyframes btnSheen {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Floating Auto-Slide Toggle Button */
+    .floating-autoslide-btn {
+      position: absolute;
+      top: 16px;
+      right: 66px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(253, 251, 247, 0.92);
+      color: var(--gold-dark);
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74, 59, 50, 0.16);
+      z-index: 40;
+      transition: all 0.2s ease;
+    }
+    .floating-autoslide-btn.visible {
+      display: inline-flex;
+    }
+    .floating-autoslide-btn.active {
+      background: var(--gold-pale);
+    }
 
     /* Section 1: Cover */
     #cover {
@@ -738,6 +810,12 @@
     <!-- Particle & Petal Canvas -->
     <canvas id="ambientCanvas"></canvas>
 
+    <!-- Floating Auto-Slide Control -->
+    <button id="autoSlideBtn" class="floating-autoslide-btn" type="button" aria-label="Putar atau Jeda Auto-Slide" title="Mode Auto-Slide">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span id="autoSlideLabel">Auto</span>
+    </button>
+
     <!-- Floating Music Control -->
     <button id="musicToggleBtn" class="floating-music-btn" type="button" aria-label="Putar atau Jeda Musik Latar" title="Musik Latar">
       <svg id="musicIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1212,16 +1290,74 @@
         }
       });
 
-      // 2. Open Invitation Action
+      // 2. Open Invitation & Auto-Slide Cinema Mode
+      const autoSlideBtn = document.getElementById('autoSlideBtn');
+      const autoSlideLabel = document.getElementById('autoSlideLabel');
+      const sectionIds = ['cover', 'ayat', 'keluarga', 'acara', 'doa'];
+      let autoSlideActive = false;
+      let autoSlideTimer = null;
+      let currentSlideIdx = 1;
+
+      function stopAutoSlide(silent) {
+        autoSlideActive = false;
+        if (autoSlideTimer) {
+          clearInterval(autoSlideTimer);
+          autoSlideTimer = null;
+        }
+        autoSlideBtn.classList.remove('active');
+        autoSlideLabel.textContent = 'Auto';
+        if (!silent) showToast('Auto-slide dijeda (geser manual)');
+      }
+
+      function startAutoSlide() {
+        stopAutoSlide(true);
+        autoSlideActive = true;
+        autoSlideBtn.classList.add('active');
+        autoSlideLabel.textContent = 'Jeda';
+        autoSlideTimer = setInterval(() => {
+          if (!autoSlideActive) return;
+          currentSlideIdx++;
+          if (currentSlideIdx >= sectionIds.length) {
+            stopAutoSlide(true);
+            return;
+          }
+          const nextEl = document.getElementById(sectionIds[currentSlideIdx]);
+          if (nextEl) {
+            nextEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 6500);
+      }
+
+      autoSlideBtn.addEventListener('click', () => {
+        if (autoSlideActive) {
+          stopAutoSlide(false);
+        } else {
+          if (currentSlideIdx >= sectionIds.length - 1) currentSlideIdx = 0;
+          startAutoSlide();
+          showToast('Auto-slide aktif');
+        }
+      });
+
+      // Pause auto-slide gracefully if guest manually touches/wheels
+      scrollViewport.addEventListener('touchstart', () => {
+        if (autoSlideActive) stopAutoSlide(true);
+      }, { passive: true });
+      scrollViewport.addEventListener('wheel', () => {
+        if (autoSlideActive) stopAutoSlide(true);
+      }, { passive: true });
+
       openBtn.addEventListener('click', () => {
         scrollViewport.classList.remove('locked');
         musicBtn.classList.add('visible');
+        autoSlideBtn.classList.add('visible');
         quickNav.classList.add('visible');
         startMusic();
+        currentSlideIdx = 1;
         const ayatSec = document.getElementById('ayat');
         if (ayatSec) {
           ayatSec.scrollIntoView({ behavior: 'smooth' });
         }
+        startAutoSlide();
       });
 
       // 3. Quick Navigation
@@ -1454,47 +1590,71 @@
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      const sparkles = Array.from({ length: 24 }, () => ({
+      const sparkles = Array.from({ length: 34 }, () => ({
         x: Math.random() * 430,
         y: Math.random() * 840,
-        r: Math.random() * 2.2 + 0.8,
-        vy: -(Math.random() * 0.25 + 0.08),
-        alpha: Math.random() * 0.65 + 0.2,
-        phase: Math.random() * Math.PI * 2
+        r: Math.random() * 3.2 + 1.2,
+        vy: -(Math.random() * 0.4 + 0.14),
+        alpha: Math.random() * 0.7 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        isStar: Math.random() > 0.55
       }));
 
-      const petals = Array.from({ length: 14 }, () => ({
+      const petals = Array.from({ length: 18 }, () => ({
         x: Math.random() * 430,
         y: Math.random() * 840,
-        size: Math.random() * 6 + 5,
-        vy: Math.random() * 0.55 + 0.35,
-        vx: (Math.random() - 0.5) * 0.4,
+        size: Math.random() * 6 + 4.5,
+        vy: Math.random() * 0.75 + 0.45,
+        vx: (Math.random() - 0.5) * 0.5,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.025,
-        color: Math.random() > 0.4 ? 'rgba(232, 197, 200, 0.72)' : 'rgba(245, 225, 227, 0.8)'
+        vRot: (Math.random() - 0.5) * 0.035,
+        flip: Math.random() * Math.PI,
+        color: Math.random() > 0.4 ? 'rgba(232, 197, 200, 0.75)' : 'rgba(245, 225, 227, 0.85)'
       }));
+
+      function drawFourPointStar(x, y, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(0, 0, size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size);
+        ctx.quadraticCurveTo(0, 0, -size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size);
+        ctx.fillStyle = 'rgba(246, 226, 163, ' + alpha.toFixed(2) + ')';
+        ctx.fill();
+        ctx.restore();
+      }
 
       function animateAmbient() {
         ctx.clearRect(0, 0, cw, ch);
 
-        sparkles.forEach((s) => {
-          s.y += s.vy;
-          s.phase += 0.03;
-          if (s.y < -10) {
-            s.y = ch + 10;
-            s.x = Math.random() * cw;
+        sparkles.forEach((sp) => {
+          sp.y += sp.vy;
+          sp.phase += 0.045;
+          if (sp.y < -12) {
+            sp.y = ch + 12;
+            sp.x = Math.random() * cw;
           }
-          const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(223, 189, 105, ' + a.toFixed(2) + ')';
-          ctx.fill();
+          const a = sp.alpha * (0.45 + 0.55 * Math.sin(sp.phase));
+          if (sp.isStar) {
+            drawFourPointStar(sp.x, sp.y, sp.r * 2.1, a);
+          } else {
+            const grad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.r * 2.2);
+            grad.addColorStop(0, 'rgba(246, 226, 163, ' + a.toFixed(2) + ')');
+            grad.addColorStop(1, 'rgba(223, 189, 105, 0)');
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+          }
         });
 
         petals.forEach((p) => {
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.y * 0.02) * 0.25;
+          p.x += p.vx + Math.sin(p.y * 0.025) * 0.4;
           p.rot += p.vRot;
+          p.flip += 0.04;
           if (p.y > ch + 14) {
             p.y = -14;
             p.x = Math.random() * cw;
@@ -1502,6 +1662,7 @@
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
+          ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.flip))));
           ctx.beginPath();
           ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
